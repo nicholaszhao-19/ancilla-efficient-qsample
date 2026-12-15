@@ -2,21 +2,21 @@
 
 [![Validation](https://github.com/nicholaszhao-19/ancilla-efficient-qsample/actions/workflows/validation.yml/badge.svg)](https://github.com/nicholaszhao-19/ancilla-efficient-qsample/actions/workflows/validation.yml)
 
-Numerical experiments for **Ancilla-Efficient QSAMPLE Preparation for Reversible Markov Chains**, by Nicholas Zhao, accepted at **IEEE QCE 2026 (QALG track)**. The code propagates the full state of an exactly enumerated 2 × 4 Ising ladder and reports a joint pure-state trace distance of 1.08168 × 10⁻⁴ at requested error ε = 10⁻³.
+Numerical experiments for Ancilla-Efficient QSAMPLE Preparation for Reversible Markov Chains, by Nicholas Zhao, accepted at IEEE QCE 2026 (QALG track). The code propagates the full state of an exactly enumerated 2 × 4 Ising ladder and reports a joint pure-state trace distance of 1.08168 × 10⁻⁴ at requested error ε = 10⁻³.
 
 [Read the paper on arXiv](https://arxiv.org/abs/2605.23442) · [Mathematical specification](qsample-validation/SPEC.md) · [Validation report](qsample-validation/REPORT.md)
 
 ## Overview
 
-An exactly enumerated **2 × 4 open Ising ladder** (8 spins, 256 configurations, 10 edges) is cooled through inverse temperatures **0, 0.3, 0.6, 0.9, 1.2**. Lazy random-scan heat-bath chains supply the reversible Markov dynamics. The implementation transports a coherent Gibbs sample through four fixed-point amplitude-amplification stages using approximate selective-phase operators.
+An exactly enumerated 2 × 4 open Ising ladder (8 spins, 256 configurations, 10 edges) is cooled through inverse temperatures 0, 0.3, 0.6, 0.9, 1.2. Lazy random-scan heat-bath chains supply the reversible Markov dynamics. The implementation transports a coherent Gibbs sample through four fixed-point amplitude-amplification stages using approximate selective-phase operators.
 
-The energy is the number of disagreeing neighbouring spins. This corresponds to conventional Ising coupling **J = 1/2**, up to an additive constant.
+The energy is the number of disagreeing neighbouring spins. This corresponds to conventional Ising coupling J = 1/2, up to an additive constant.
 
-**Scope:** this is a deterministic, double-precision **spectral reference simulation**, with a documented canonical unitary completion. It evaluates the intended GQSP filter on the walk spectrum and propagates the full state. It does **not** synthesize GQSP rotation angles or execute a gate-level circuit or quantum-hardware experiment. The paper's one working-ancilla result is a theoretical resource statement; the simulation also represents the system and transition registers.
+Scope: this is a deterministic, double-precision spectral reference simulation, with a documented canonical unitary completion. It evaluates the intended GQSP filter on the walk spectrum and propagates the full state. It does not synthesize GQSP rotation angles or execute a gate-level circuit or quantum-hardware experiment. The paper's one working-ancilla result is a theoretical resource statement; the simulation also represents the system and transition registers.
 
 ## Key results
 
-For requested final error **ε = 10⁻³**, the saved phase-weighted benchmark records:
+For requested final error ε = 10⁻³, the saved phase-weighted benchmark records:
 
 | Quantity | Value |
 |---|---:|
@@ -35,7 +35,7 @@ Inspect the [CSV results](qsample-validation/outputs/data/) and [independent aud
 
 ## Install and test
 
-Use **Python 3.12** for the pinned dependencies. From the repository root:
+Use Python 3.12 for the pinned dependencies. From the repository root:
 
 ```bash
 python3.12 -m venv .venv
