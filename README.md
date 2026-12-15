@@ -33,7 +33,7 @@ These are numerical reference results, not wall-clock speedups or hardware measu
 
 Inspect the [CSV results](qsample-validation/outputs/data/) and [independent audit](qsample-validation/outputs/data/publication_audit.json). Files prefixed `corrected_` report the alternative uniform filter allocation; see the implementation and specification for the distinction. The table above refers to `end_to_end_sweep.csv`, not a mixture of the two allocations.
 
-## Quick start
+## Install and test
 
 Use **Python 3.12** for the pinned dependencies. From the repository root:
 
@@ -73,6 +73,7 @@ The publication build (`scripts/build_publication.py`) and full publication audi
 - `qsample-validation/scripts/`: reproduction and independent audit entry points.
 - `qsample-validation/outputs/`: inspectable CSV data, plots and audit record.
 - `qsample-validation/paper/`: figure sources and generated table.
+- `qsample-validation/SPEC.md`, `ASSUMPTIONS.md`, `REPORT.md` and `REPRODUCIBILITY.md`: specification, assumptions, results and provenance.
 
 ## Citation
 
