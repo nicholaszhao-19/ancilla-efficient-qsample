@@ -5,6 +5,8 @@ title: "Ancilla-Efficient QSample Preparation: Numerical Experiments"
 authors:
   - family-names: Zhao
     given-names: Nicholas
+    orcid: "https://orcid.org/0009-0002-0281-2435"
+    affiliation: "Imperial College London"
 version: 0.1.0
 date-released: 2026-10-09
 url: https://github.com/nicholaszhao-19/ancilla-efficient-qsample
@@ -14,5 +16,9 @@ preferred-citation:
   authors:
     - family-names: Zhao
       given-names: Nicholas
+      orcid: "https://orcid.org/0009-0002-0281-2435"
+      affiliation: "Imperial College London"
   year: 2026
   doi: 10.48550/arXiv.2605.23442
+  url: https://arxiv.org/abs/2605.23442
+  notes: "Accepted at IEEE QCE 2026, QALG track."
