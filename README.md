@@ -2,11 +2,11 @@
 
 [![Validation](https://github.com/nicholaszhao-19/ancilla-efficient-qsample/actions/workflows/validation.yml/badge.svg)](https://github.com/nicholaszhao-19/ancilla-efficient-qsample/actions/workflows/validation.yml)
 
-Reproducible numerical experiments for **Ancilla-Efficient QSAMPLE Preparation for Reversible Markov Chains**, by Nicholas Zhao. Accepted at **IEEE QCE 2026, QALG track**.
+Numerical experiments for **Ancilla-Efficient QSAMPLE Preparation for Reversible Markov Chains**, by Nicholas Zhao, accepted at **IEEE QCE 2026 (QALG track)**. The code propagates the full state of an exactly enumerated 2 × 4 Ising ladder and reports a joint pure-state trace distance of 1.08168 × 10⁻⁴ at requested error ε = 10⁻³.
 
 [Read the paper on arXiv](https://arxiv.org/abs/2605.23442) · [Mathematical specification](qsample-validation/SPEC.md) · [Validation report](qsample-validation/REPORT.md)
 
-## Experiment at a glance
+## Overview
 
 An exactly enumerated **2 × 4 open Ising ladder** (8 spins, 256 configurations, 10 edges) is cooled through inverse temperatures **0, 0.3, 0.6, 0.9, 1.2**. Lazy random-scan heat-bath chains supply the reversible Markov dynamics. The implementation transports a coherent Gibbs sample through four fixed-point amplitude-amplification stages using approximate selective-phase operators.
 
@@ -14,7 +14,7 @@ The energy is the number of disagreeing neighbouring spins. This corresponds to 
 
 **Scope:** this is a deterministic, double-precision **spectral reference simulation**, with a documented canonical unitary completion. It evaluates the intended GQSP filter on the walk spectrum and propagates the full state. It does **not** synthesize GQSP rotation angles or execute a gate-level circuit or quantum-hardware experiment. The paper's one working-ancilla result is a theoretical resource statement; the simulation also represents the system and transition registers.
 
-## Recorded results
+## Key results
 
 For requested final error **ε = 10⁻³**, the saved phase-weighted benchmark records:
 
@@ -65,15 +65,21 @@ Read the paper on [arXiv](https://arxiv.org/abs/2605.23442). The manuscript PDF 
 
 The publication build (`scripts/build_publication.py`) and full publication audit (`scripts/run_publication_audit.py`) require local copies of `SAMPLE_Final.tex` and `SAMPLE_Final.pdf` in the repository root. The saved audit records the earlier complete publication build; it includes hashes of those manuscript files. The numerical reproduction commands above do not require them.
 
-## Repository guide
+## Repository layout
 
-- `qsample-validation/src/`: Ising model, reversible chains, Szegedy walk, filter, selective-phase compiler, FPAA and metrics.
-- `qsample-validation/tests/`: mathematical invariants and production-path regression tests.
-- `qsample-validation/configs/ising_2x4.yaml`: complete frozen benchmark parameters.
-- `qsample-validation/scripts/`: reproduction and independent audit entry points.
-- `qsample-validation/outputs/`: inspectable CSV data, plots and audit record.
-- `qsample-validation/paper/`: figure sources and generated table.
-- `qsample-validation/SPEC.md`, `ASSUMPTIONS.md`, `REPORT.md` and `REPRODUCIBILITY.md`: specification, assumptions, results and provenance.
+```text
+qsample-validation/
+  src/          Ising model, reversible chains, Szegedy walk, filter, selective-phase compiler, FPAA and metrics
+  tests/        mathematical invariants and production-path regression tests
+  configs/      ising_2x4.yaml, the frozen benchmark parameters
+  scripts/      reproduction and audit entry points
+  outputs/      CSV data, figures and the audit record
+  paper/        figure sources and the generated benchmark table
+  SPEC.md, ASSUMPTIONS.md, REPORT.md, REPRODUCIBILITY.md
+                specification, modelling assumptions, results and provenance
+IEEEtran.cls, quantikz.sty, tikzlibraryquantikz.code.tex
+                third-party LaTeX files used by the figure sources (see below)
+```
 
 ## Citation
 
@@ -89,6 +95,10 @@ The publication build (`scripts/build_publication.py`) and full publication audi
 }
 ```
 
-## Attribution and reuse
+## Licence and reuse
 
 Code and manuscript by Nicholas Zhao. This release does not grant an additional reuse licence for the original research material; contact the author for reuse permission. Bundled `quantikz.sty` and `tikzlibraryquantikz.code.tex` retain Alastair Kay's CC BY 4.0 notices. `IEEEtran.cls` retains its original LaTeX Project Public License notice. These third-party files are used for typesetting and are not original research contributions.
+
+## Contact
+
+Nicholas Zhao, Imperial College London. [nickzhao.works@gmail.com](mailto:nickzhao.works@gmail.com) · [ORCID 0009-0002-0281-2435](https://orcid.org/0009-0002-0281-2435) · [nicholaszhao-19.github.io](https://nicholaszhao-19.github.io/)
